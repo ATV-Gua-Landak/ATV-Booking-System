@@ -4,15 +4,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ATV Adventure Booking</title>
+    <title>Gua Landak ATV | Adventure Booking</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <h1>Welcome to ATV Adventure</h1>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <a href="#" class="logo">GUA LANDAK ATV</a>
 
-    <p>Explore our exciting ATV tracks!</p>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#tracks">Our Tracks</a>
+            <a href="#about">About Us</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>RIDE. EXPLORE. CONQUER.</h1>
+
+            <p>
+                Experience the thrill of adventure
+                with Gua Landak ATV.
+            </p>
+
+            <a href="#tracks" class="hero-btn">
+                Explore Our Tracks
+            </a>
+        </div>
+    </section>
+
+    <!-- Track Selection Section -->
+    <section class="tracks-section" id="tracks">
+
+        <div class="section-heading">
+            <h2>Choose Your Adventure</h2>
+            <p>Select the track that matches your adventure level.</p>
+        </div>
+
+        <div class="track-container">
+
+            <!-- Track 1 -->
+            <div class="track-card">
+                <div class="track-image track1-image"></div>
+
+                <div class="track-info">
+                    <h3>Track 1 - Medium</h3>
+                    <p>Enjoy an exciting off-road adventure.</p>
+
+                    <div class="track-details">
+                        <span>3 KM</span>
+                        <span>30 Minutes</span>
+                    </div>
+
+                    <h2>RM60</h2>
+
+                    <button class="select-btn"
+                        onclick="selectTrack('Track 1 - Medium', 30, 60)">
+                        Select Track
+                    </button>
+                </div>
+            </div>
+
+            <!-- Track 2 -->
+            <div class="track-card">
+                <div class="track-image track2-image"></div>
+
+                <div class="track-info">
+                    <h3>Track 2 - Extreme</h3>
+                    <p>Challenge yourself with a tougher trail.</p>
+
+                    <div class="track-details">
+                        <span>6 KM</span>
+                        <span>1 Hour</span>
+                    </div>
+
+                    <h2>RM90</h2>
+
+                    <button class="select-btn"
+                        onclick="selectTrack('Track 2 - Extreme', 60, 90)">
+                        Select Track
+                    </button>
+                </div>
+            </div>
+
+            <!-- Track 3 -->
+            <div class="track-card">
+                <div class="track-image track3-image"></div>
+
+                <div class="track-info">
+                    <h3>Track 3 - Super Extreme</h3>
+                    <p>Conquer the ultimate ATV challenge.</p>
+
+                    <div class="track-details">
+                        <span>8–9 KM</span>
+                        <span>1.5 Hours</span>
+                    </div>
+
+                    <h2>RM120</h2>
+
+                    <button class="select-btn"
+                        onclick="selectTrack('Track 3 - Super Extreme', 90, 120)">
+                        Select Track
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <h2>About Gua Landak ATV</h2>
+
+        <p>
+            Get ready for an unforgettable off-road experience.
+            Ride through exciting trails, explore nature
+            and conquer every adventure with us.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>GUA LANDAK ATV</h3>
+        <p>RIDE. EXPLORE. CONQUER.</p>
+    </footer>
 
     <script src="js/script.js"></script>
 
