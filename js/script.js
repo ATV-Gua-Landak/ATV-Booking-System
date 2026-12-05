@@ -4,11 +4,12 @@ function selectTrack(trackName, duration, price) {
     // Store selected track information
     const track = {
         name: trackName,
+        distance: distance,
         duration: duration,
         price: price
     };
 
-    // Save track information in browser session
+    // Save selected track in browser session
     sessionStorage.setItem(
         "selectedTrack",
         JSON.stringify(track)
@@ -16,8 +17,10 @@ function selectTrack(trackName, duration, price) {
 
     // Display selected track information
     alert(
-        "You selected: " + trackName +
-        "\nDuration: " + duration + " minutes" +
+        "Track Selected Successfully!\n\n" +
+        "Track: " + trackName +
+        "\nDistance: " + distance +
+        "\nDuration: " + duration +
         "\nPrice: RM " + price + " per ATV"
     );
 
