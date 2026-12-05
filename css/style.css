@@ -12,8 +12,9 @@ html {
 }
 
 body {
-    background-color: #f8f7f2;
+    background-color: #f5f3ec;
     color: #26352b;
+    line-height: 1.6;
 }
 
 /* NAVIGATION BAR */
@@ -31,46 +32,81 @@ body {
     font-weight: bold;
     color: white;
     text-decoration: none;
+    letter-spacing: 1px;
 }
 
 .navbar nav a {
     color: white;
     text-decoration: none;
     margin-left: 25px;
+    font-size: 14px;
+}
+
+.navbar nav a:hover {
+    color: #e5b95c;
 }
 
 /* HERO SECTION */
 .hero {
-    min-height: 450px;
+    min-height: 500px;
     display: flex;
     align-items: center;
     padding: 60px 8%;
-    background-color: #244d36;
     color: white;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.55)),
+        url("https://images.unsplash.com/photo-1558981806-ec527fa84c39")
+        center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 650px;
 }
 
 .hero h1 {
     font-size: 48px;
+    line-height: 1.2;
     margin-bottom: 20px;
+    letter-spacing: 2px;
 }
 
 .hero p {
-    line-height: 1.8;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* HERO BUTTON */
+.hero-btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #d6a83e;
+    color: #173d2b;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background-color: white;
 }
 
 /* TRACK SECTION */
 .tracks-section {
-    padding: 70px 8%;
+    padding: 75px 8%;
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 45px;
 }
 
 .section-heading h2 {
-    font-size: 32px;
+    font-size: 34px;
     color: #173d2b;
+    margin-bottom: 10px;
 }
 
 /* TRACK CARDS */
@@ -82,9 +118,9 @@ body {
 
 .track-card {
     background: white;
-    border-radius: 15px;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
     transition: 0.3s;
 }
 
@@ -92,21 +128,42 @@ body {
     transform: translateY(-8px);
 }
 
+/* TRACK IMAGES */
 .track-image {
     height: 220px;
     background-size: cover;
     background-position: center;
 }
 
+.track1-image {
+    background-image: url("https://images.unsplash.com/photo-1558981806-ec527fa84c39");
+}
+
+.track2-image {
+    background-image: url("https://images.unsplash.com/photo-1544191696-15693072c28b");
+}
+
+.track3-image {
+    background-image: url("https://images.unsplash.com/photo-1517849845537-4d257902454a");
+}
+
+/* TRACK INFORMATION */
 .track-info {
     padding: 25px;
 }
 
 .track-info h3 {
-    margin: 12px 0;
     color: #173d2b;
+    font-size: 21px;
+    margin-bottom: 10px;
 }
 
+.track-info p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* DISTANCE AND DURATION */
 .track-details {
     display: flex;
     justify-content: space-between;
@@ -114,45 +171,86 @@ body {
     padding: 15px 0;
     border-top: 1px solid #ddd;
     border-bottom: 1px solid #ddd;
+    font-size: 14px;
 }
 
-/* BUTTON */
+.track-info h2 {
+    color: #173d2b;
+    margin-bottom: 15px;
+}
+
+/* SELECT BUTTON */
 .select-btn {
     width: 100%;
     padding: 13px;
-    background: #173d2b;
+    background-color: #173d2b;
     color: white;
     border: none;
-    border-radius: 8px;
+    border-radius: 6px;
     cursor: pointer;
     font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
 .select-btn:hover {
-    background: #f5a623;
+    background-color: #d6a83e;
     color: #173d2b;
+}
+
+/* ABOUT SECTION */
+.about-section {
+    padding: 65px 8%;
+    text-align: center;
+    background-color: #e8e8dc;
+}
+
+.about-section h2 {
+    color: #173d2b;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    max-width: 700px;
+    margin: auto;
+    color: #555;
 }
 
 /* FOOTER */
 footer {
-    background: #173d2b;
+    background-color: #173d2b;
     color: white;
     text-align: center;
-    padding: 25px;
+    padding: 30px;
+}
+
+footer h3 {
+    letter-spacing: 2px;
 }
 
 /* MOBILE RESPONSIVE */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     .track-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar nav a {
+        margin: 0 8px;
     }
 
     .hero h1 {
         font-size: 35px;
     }
 
-    .navbar {
-        flex-wrap: wrap;
-        gap: 15px;
+    .track-container {
+        grid-template-columns: 1fr;
     }
 }
