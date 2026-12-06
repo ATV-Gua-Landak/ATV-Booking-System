@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slot & Track Booking - Gua Landak ATV Extreme</title>
+  <link rel="stylesheet" href="slot-booking.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h2>Select Date, Quantity & Time Slot</h2>
+
+      <!-- Track Package Selection -->
+      <div class="preview-bar">
+        <label for="preview-track">Selected Track Package:</label>
+        <select id="preview-track" onchange="selectTrack(this.value)">
+          <option value="medium">Track 1 (Medium) - RM60 / 30 Minutes</option>
+          <option value="extreme">Track 2 (Extreme) - RM90 (RM120 2 pax) / 1 Hour</option>
+          <option value="superExtreme">Track 3 (Super Extreme) - RM120 (RM150 2 pax) / 1 Hour 30 Mins</option>
+        </select>
+      </div>
+
+      <!-- Date, Number of ATVs & Participants Inputs -->
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="booking-date">Select Date</label>
+          <input type="date" id="booking-date" required />
+        </div>
+        <div class="form-group">
+          <label for="atv-count">Number of ATVs (Max 24 units)</label>
+          <input type="number" id="atv-count" min="1" max="24" value="1" required />
+        </div>
+        <div class="form-group">
+          <label for="pax-count">Number of Participants (Pax)</label>
+          <input type="number" id="pax-count" min="1" max="48" value="1" required />
+        </div>
+      </div>
+      <p id="pax-note" class="hint"></p>
+
+      <!-- Time Slot Selection -->
+      <h3>Select Time Slot (8:30 AM - 6:00 PM)</h3>
+      <p class="hint">Greyed-out buttons indicate insufficient ATVs remaining or fully booked slots.</p>
+      <div id="slot-list" class="slot-grid"></div>
+
+      <!-- Automatic End Time & Estimated Price Display -->
+      <div class="estimate-box">
+        <div>
+          <span>Start & End Time:</span>
+          <strong id="end-time-display">-</strong>
+        </div>
+        <div>
+          <span>Estimated Total Price:</span>
+          <strong id="total-price-display">RM 60</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="slot-booking.js"></script>
+</body>
+</html>
