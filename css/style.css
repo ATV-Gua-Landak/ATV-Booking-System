@@ -142,10 +142,6 @@ body {
 
 .track1-image {
     background-image: url("../assets/track1.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    height: 200px;
 }
 
 .track3-image {
