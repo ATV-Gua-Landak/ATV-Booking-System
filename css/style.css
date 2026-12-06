@@ -57,7 +57,7 @@ body {
     background:
         linear-gradient(rgba(0, 0, 0, 0.55),
         rgba(0, 0, 0, 0.55)),
-        url("https://images.unsplash.com/photo-1558981806-ec527fa84c39")
+        url("../assets/hero-atv.jpg")
         center/cover no-repeat;
 }
 
