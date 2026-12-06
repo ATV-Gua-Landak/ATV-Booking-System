@@ -144,6 +144,10 @@ body {
     background-image: url("../assets/track1.jpg");
 }
 
+.track1-image {
+    background-image: url("../assets/track2.jpg");
+}
+
 .track3-image {
     background-image: url("../assets/track3.jpg");
 }
