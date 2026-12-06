@@ -136,15 +136,15 @@ body {
 }
 
 .track1-image {
-    background-image: url("https://images.unsplash.com/assets/track1.jpg");
+    background-image: url("../assets/track1.jpg");
 }
 
 .track2-image {
-    background-image: url("https://images.unsplash.com/assets/track2.jpg");
+    background-image: url("../assets/track2.jpg");
 }
 
 .track3-image {
-    background-image: url("https://images.unsplash.com/assets/track3.jpg");
+    background-image: url("../assets/track3.jpg");
 }
 
 /* TRACK INFORMATION */
