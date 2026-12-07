@@ -17,15 +17,6 @@ function selectTrack(trackName, distance, duration, price) {
   // Save selected track in browser session
   sessionStorage.setItem("selectedTrack", JSON.stringify(track));
 
-  // Display selected track information
-  alert(
-    "Track Selected Successfully!\n\n" +
-    "Track: " + trackName +
-    "\nDistance: " + distance +
-    "\nDuration: " + duration +
-    "\nPrice: RM " + price + " per ATV"
-  );
-
-  // Redirect to slot-booking page
+  // Redirect directly to slot-booking page without alert popup
   window.location.href = "slot-booking.html";
 }
