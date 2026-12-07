@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Slot & Track Booking - Gua Landak ATV</title>
+  <title>Slot & Track Booking - ATV Gua Landak</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
     body { min-height: 100vh; color: #222; background-color: #173d2b; display: flex; flex-direction: column; }
 
-    /* BLURRED ATV MOUNTAIN BACKGROUND (USES booking-bg.jpg, FALLBACKS TO hero-atv.jpg) */
+    /* BLURRED ATV MOUNTAIN BACKGROUND */
     .bg-photo {
       position: fixed;
       inset: 0;
@@ -121,7 +121,8 @@
 
     /* SUMMARY TABLE */
     .summary-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; background: #f9fafb; border: 1px solid #e5e7eb; }
-    .summary-table td { padding: 9px 12px; font-size: 13.5px; border-bottom: 1px solid #e5e7eb; }
+    .summary-table td { padding: 10px 12px; font-size: 13.5px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+    .summary-table td:first-child { white-space: nowrap; color: #4b5563; }
     .summary-table td:last-child { text-align: right; font-weight: bold; color: #173d2b; }
     .summary-table tr.total-row td { background: #f5f3ec; font-size: 16px; font-weight: bold; color: #173d2b; border-bottom: none; }
 
@@ -169,7 +170,7 @@
     <section class="left-hero">
       <h1>ATV Slot<br />Booking</h1>
       <p class="lead">
-        Complete your ride schedule below. Operating hours are <strong>8:30 AM – 6:00 PM</strong> daily with 24 ATV units shared dynamically across all adventure trails in Dabong, Kelantan.
+        Complete your ride schedule below. Operating hours are <strong>8:30 AM – 6:00 PM</strong> daily with 24 ATV units shared dynamically across all adventure trails at <strong>ATV Gua Landak, Dabong, Kelantan</strong>.
       </p>
       <a href="index.html#tracks" class="change-track-btn">&larr; Choose Different Track</a>
 
@@ -234,7 +235,7 @@
         </tr>
         <tr>
           <td>Pricing Breakdown</td>
-          <td id="pax-note">1 ATV &times; RM 60 (1 pax)</td>
+          <td id="pax-note">(1 ATV &times; RM 60)</td>
         </tr>
         <tr class="total-row">
           <td>Estimated Total</td>
@@ -374,6 +375,25 @@
       return doubleAtvs * track.doublePrice + singleAtvs * track.singlePrice;
     }
 
+    function formatPriceBreakdown(trackKey, track, atvCount, validPax) {
+      if (trackKey === "medium") {
+        return `(${atvCount} ATV × RM 60) — ${validPax} pax, flat rate`;
+      }
+
+      const doubleAtvs = Math.max(0, Math.min(atvCount, validPax - atvCount));
+      const singleAtvs = atvCount - doubleAtvs;
+      const parts = [];
+
+      if (singleAtvs > 0) {
+        parts.push(`(${singleAtvs} ATV × RM ${track.singlePrice} [1 rider])`);
+      }
+      if (doubleAtvs > 0) {
+        parts.push(`(${doubleAtvs} ATV × RM ${track.doublePrice} [2 riders])`);
+      }
+
+      return parts.join(" + ");
+    }
+
     function updateUI(enforceValues) {
       const track = TRACKS[bookingState.track];
       bookingState.trackName = track.name;
@@ -443,13 +463,7 @@
       btn.disabled = !bookingState.isValidSlot;
       bookingState.totalPrice = calculatePrice(bookingState.track, bookingState.atvCount, validPax);
       document.getElementById("total-price-display").textContent = `RM ${bookingState.totalPrice}`;
-
-      const doubleAtvs = Math.max(0, Math.min(bookingState.atvCount, validPax - bookingState.atvCount));
-      const singleAtvs = bookingState.atvCount - doubleAtvs;
-      document.getElementById("pax-note").textContent =
-        bookingState.track === "medium"
-          ? `${bookingState.atvCount} ATV × RM 60 (${validPax} pax)`
-          : `${singleAtvs} single (RM ${track.singlePrice}) + ${doubleAtvs} 2-pax (RM ${track.doublePrice})`;
+      document.getElementById("pax-note").textContent = formatPriceBreakdown(bookingState.track, track, bookingState.atvCount, validPax);
 
       sessionStorage.setItem("bookingDetails", JSON.stringify({ ...bookingState, paxCount: validPax }));
     }
@@ -490,11 +504,4 @@
     document.getElementById("proceed-btn").addEventListener("click", () => {
       if (!bookingState.isValidSlot) return;
       alert(
-        `Slot Confirmed!\n\nTrack: ${bookingState.trackName}\nDate: ${bookingState.date}\nTime: ${format12Hour(bookingState.startTime)} - ${format12Hour(bookingState.endTime)}\nATVs: ${bookingState.atvCount} | Pax: ${bookingState.paxCount}\nTotal: RM ${bookingState.totalPrice}`
-      );
-    });
-
-    updateUI(true);
-  </script>
-</body>
-</html>
+        `Slot Confirmed!\n\nTrack: ${bookingState.trackName}\nDate: ${bookingState.date}\nTime: ${format12Hour(bookingState.startTime)} - ${format12Hour(bookingState.endTime)}\nATVs: ${bookingState.atvCount} | Pax: ${bookingState.paxCoun
