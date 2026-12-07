@@ -5,759 +5,491 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Slot & Track Booking - Gua Landak ATV</title>
   <style>
-    :root {
-      --forest-dark: #0f291e;
-      --forest: #173d2b;
-      --forest-mid: #23583f;
-      --forest-soft: #e9f3ee;
-      --gold: #d6a83e;
-      --gold-light: #fbf4e2;
-      --sand: #f6f4ee;
-      --white: #ffffff;
-      --ink: #18221d;
-      --muted: #64746c;
-      --border: #dce3df;
-      --danger-bg: #fef2f2;
-      --danger-text: #991b1b;
-      --danger-border: #fecaca;
-      --shadow-lg: 0 18px 40px -12px rgba(15, 41, 30, 0.14);
-      --shadow-sm: 0 4px 12px rgba(15, 41, 30, 0.06);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
     body {
-      background:
-        radial-gradient(circle at top right, rgba(214, 168, 62, 0.12), transparent 42%),
-        radial-gradient(circle at bottom left, rgba(23, 61, 43, 0.09), transparent 45%),
-        var(--sand);
-      color: var(--ink);
       min-height: 100vh;
-      line-height: 1.5;
+      color: #222;
+      background-color: #173d2b;
+      position: relative;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* TOP HEADER & STEPPER */
-    .top-bar {
-      background: linear-gradient(135deg, var(--forest-dark), var(--forest));
-      color: var(--white);
-      padding: 1rem 6%;
+    /* FULL-SCREEN BLURRED ATV MOUNTAIN BACKGROUND */
+    .bg-photo {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(105deg, rgba(16, 40, 28, 0.84) 0%, rgba(16, 40, 28, 0.65) 55%, rgba(16, 40, 28, 0.78) 100%),
+        url("assets/booking-bg.jpg") center/cover no-repeat;
+      filter: blur(5px);
+      transform: scale(1.04);
+      z-index: -1;
+    }
+
+    /* TOP NAVIGATION BAR (MATCHING INDEX.HTML) */
+    .navbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      padding: 18px 8%;
+      background-color: rgba(23, 61, 43, 0.94);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .back-link {
-      color: var(--gold);
+    .logo {
+      font-size: 21px;
+      font-weight: bold;
+      color: #ffffff;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: inline-flex;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.4rem 0.75rem;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: #e5b95c;
+    }
+
+    .nav-cta {
+      background-color: #d6a83e;
+      color: #173d2b !important;
+      font-weight: bold;
+      padding: 9px 18px;
+      border-radius: 4px;
+    }
+
+    /* MAIN SPLIT WEBSITE LAYOUT (INSPIRED BY CLASSIC BOOKING FORM WEB DESIGN) */
+    .page-wrapper {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 6%;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    /* LEFT COLUMN: EDITORIAL INTRO + TRACK INFO BOXES */
+    .left-hero {
+      color: #ffffff;
+    }
+
+    .left-hero h1 {
+      font-size: 40px;
+      line-height: 1.18;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .left-hero p.lead {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #e5ece8;
+      margin-bottom: 24px;
+      max-width: 500px;
+    }
+
+    .change-track-btn {
+      display: inline-block;
+      padding: 10px 22px;
+      border: 1.5px solid #ffffff;
+      border-radius: 25px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: bold;
+      margin-bottom: 36px;
       transition: 0.2s;
     }
 
-    .back-link:hover {
-      background: rgba(214, 168, 62, 0.2);
+    .change-track-btn:hover {
+      background-color: #ffffff;
+      color: #173d2b;
     }
 
-    .brand-wrap {
-      text-align: right;
-    }
-
-    .brand-title {
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      font-size: 1.05rem;
-      display: block;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      color: #b7cfc3;
-      letter-spacing: 0.5px;
-    }
-
-    /* PROGRESS STEPPER */
-    .stepper-wrap {
-      max-width: 1120px;
-      margin: 1.5rem auto 0;
-      padding: 0 1.25rem;
-    }
-
-    .stepper {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: var(--white);
-      padding: 0.85rem 1.25rem;
-      border-radius: 14px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .step {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .step-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      font-weight: 800;
-      background: #e5ebe8;
-      color: var(--muted);
-    }
-
-    .step.done .step-num {
-      background: var(--forest-mid);
-      color: var(--white);
-    }
-
-    .step.done {
-      color: var(--forest);
-    }
-
-    .step.active .step-num {
-      background: var(--gold);
-      color: var(--forest-dark);
-      box-shadow: 0 0 0 4px rgba(214, 168, 62, 0.25);
-    }
-
-    .step.active {
-      color: var(--forest-dark);
-      font-weight: 800;
-    }
-
-    .step-line {
-      width: 32px;
-      height: 2px;
-      background: var(--border);
-    }
-
-    /* MAIN 2-COLUMN DASHBOARD LAYOUT */
-    .dashboard {
-      max-width: 1120px;
-      margin: 1.5rem auto 3rem;
-      padding: 0 1.25rem;
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    .panel {
-      background: var(--white);
-      border-radius: 18px;
-      padding: 1.75rem;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid rgba(220, 227, 223, 0.8);
-    }
-
-    .panel-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--forest-dark);
-      margin-bottom: 0.25rem;
-    }
-
-    .panel-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-    }
-
-    .section-label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--forest);
-      margin-bottom: 0.65rem;
-    }
-
-    /* VISUAL TRACK SELECTOR CARDS */
-    .track-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-      margin-bottom: 1.65rem;
-    }
-
-    .track-option {
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 0.95rem 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background: var(--white);
-      text-align: left;
-      position: relative;
-    }
-
-    .track-option:hover {
-      border-color: var(--forest-mid);
-      transform: translateY(-2px);
-    }
-
-    .track-option.selected {
-      border-color: var(--forest);
-      background: var(--forest-soft);
-      box-shadow: 0 8px 20px rgba(23, 61, 43, 0.12);
-    }
-
-    .track-badge {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 0.2rem 0.5rem;
-      border-radius: 6px;
-      background: var(--gold-light);
-      color: #8a6414;
-      margin-bottom: 0.45rem;
-    }
-
-    .track-option.selected .track-badge {
-      background: var(--forest);
-      color: var(--gold);
-    }
-
-    .track-option h4 {
-      font-size: 0.98rem;
-      color: var(--forest-dark);
-      margin-bottom: 0.2rem;
-    }
-
-    .track-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 0.55rem;
-    }
-
-    .track-price-tag {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--forest);
-    }
-
-    .track-price-sub {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    /* INPUT GRID & STEPPER CONTROLS */
-    .input-grid {
+    /* TWO CLEAN INFO CARDS AT BOTTOM LEFT (MATCHING REFERENCE) */
+    .info-cards-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.1rem;
-      margin-bottom: 1.4rem;
+      gap: 18px;
     }
 
-    .field-box {
-      background: #fafbf9;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.85rem 1rem;
-      transition: border-color 0.2s;
+    .info-box {
+      background: rgba(255, 255, 255, 0.94);
+      color: #26352b;
+      padding: 20px;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
     }
 
-    .field-box:focus-within {
-      border-color: var(--forest);
-      background: var(--white);
-      box-shadow: 0 0 0 3px rgba(23, 61, 43, 0.08);
+    .info-box h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #173d2b;
+      margin-bottom: 8px;
+      border-bottom: 2px solid #d6a83e;
+      display: inline-block;
+      padding-bottom: 3px;
     }
 
-    .field-box label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--forest);
-      margin-bottom: 0.4rem;
+    .info-box p,
+    .info-box ul {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #4b5563;
     }
 
-    .field-box input[type="date"],
-    .field-box input[type="time"] {
-      width: 100%;
-      border: none;
-      background: transparent;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--ink);
-      outline: none;
+    .info-box ul {
+      padding-left: 16px;
+      margin-top: 4px;
     }
 
-    .qty-control {
+    /* RIGHT COLUMN: CLEAN WHITE WEBSITE BOOKING FORM */
+    .form-panel {
+      background: #ffffff;
+      padding: 34px 32px;
+      border-radius: 6px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .form-header {
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e5e7eb;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .qty-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: 1.5px solid var(--forest);
-      background: var(--white);
-      color: var(--forest);
-      font-size: 1.15rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      transition: 0.15s;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .qty-btn:hover {
-      background: var(--forest);
-      color: var(--white);
+    .form-header h2 {
+      font-size: 20px;
+      color: #173d2b;
     }
 
-    .qty-control input[type="number"] {
-      width: 70px;
-      text-align: center;
-      border: none;
-      background: transparent;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--ink);
+    .selected-package-tag {
+      background: #f5f3ec;
+      border: 1px solid #d6a83e;
+      color: #173d2b;
+      font-size: 12.5px;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+
+    .form-row {
+      margin-bottom: 16px;
+    }
+
+    .form-row-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    input[type="date"],
+    input[type="time"],
+    input[type="number"] {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 14.5px;
+      color: #111827;
+      background-color: #ffffff;
+    }
+
+    input:focus {
       outline: none;
+      border-color: #173d2b;
     }
 
-    /* LIVE AVAILABILITY & SCHEDULE */
-    .status-pill {
-      padding: 0.95rem 1.1rem;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
+    .field-note {
+      display: block;
+      font-size: 11.5px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    /* LIVE STATUS MESSAGE */
+    .status-msg {
+      padding: 11px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 16px;
     }
 
     .status-ok {
-      background: var(--forest-soft);
-      color: var(--forest-dark);
-      border: 1px solid #b5d6c5;
+      background-color: #ecfdf5;
+      color: #065f46;
+      border-left: 4px solid #10b981;
     }
 
-    .status-error {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border: 1px solid var(--danger-border);
+    .status-closed {
+      background-color: #fef2f2;
+      color: #991b1b;
+      border-left: 4px solid #ef4444;
     }
 
-    .fleet-card {
-      background: #f8faf9;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.15rem;
-    }
-
-    .fleet-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.6rem;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--forest);
-    }
-
-    .fleet-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-
-    .fleet-list li {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.4rem 0.65rem;
-      background: var(--white);
-      border-radius: 8px;
-      border: 1px solid #e7ece9;
-    }
-
-    /* RIGHT COLUMN: LIVE SUMMARY RECEIPT CARD */
-    .summary-card {
-      background: linear-gradient(165deg, var(--forest-dark) 0%, var(--forest) 100%);
-      color: var(--white);
-      border-radius: 18px;
-      padding: 1.75rem;
-      box-shadow: var(--shadow-lg);
-      position: sticky;
-      top: 5.2rem;
-    }
-
-    .summary-top {
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
-      padding-bottom: 1rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .summary-tag {
-      display: inline-block;
-      background: rgba(214, 168, 62, 0.2);
-      color: var(--gold);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      margin-bottom: 0.5rem;
-    }
-
-    .summary-top h3 {
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .summary-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-      font-size: 0.9rem;
-    }
-
-    .s-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-
-    .s-label {
-      color: #b7cfc3;
-    }
-
-    .s-val {
-      font-weight: 700;
-      text-align: right;
-    }
-
-    .breakdown-box {
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 0.85rem 1rem;
-      font-size: 0.83rem;
-      color: #e2ede8;
-      margin-bottom: 1.25rem;
-    }
-
-    .total-banner {
-      background: rgba(0, 0, 0, 0.25);
-      border-radius: 14px;
-      padding: 1rem 1.15rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.35rem;
-      border: 1px solid rgba(214, 168, 62, 0.35);
-    }
-
-    .total-banner span {
-      font-size: 0.9rem;
-      color: #d5e3dc;
-      font-weight: 600;
-    }
-
-    .total-banner strong {
-      font-size: 1.65rem;
-      color: var(--gold);
-      font-weight: 900;
-    }
-
-    .cta-btn {
+    /* SUMMARY TABLE INSIDE FORM */
+    .summary-table {
       width: 100%;
-      padding: 1rem;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .summary-table td {
+      padding: 9px 12px;
+      font-size: 13.5px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .summary-table td:last-child {
+      text-align: right;
+      font-weight: bold;
+      color: #173d2b;
+    }
+
+    .summary-table tr.total-row td {
+      background: #f5f3ec;
+      font-size: 16px;
+      font-weight: bold;
+      color: #173d2b;
+      border-bottom: none;
+    }
+
+    /* SUBMIT BUTTON (ORANGE/GOLD ACCENT LIKE REFERENCE) */
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background-color: #e69d24;
+      color: #ffffff;
       border: none;
-      border-radius: 12px;
-      background: var(--gold);
-      color: var(--forest-dark);
-      font-size: 1rem;
-      font-weight: 800;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 8px 20px rgba(214, 168, 62, 0.3);
+      transition: 0.2s;
     }
 
-    .cta-btn:hover:not(:disabled) {
-      background: #e5ba52;
-      transform: translateY(-2px);
+    .submit-btn:hover:not(:disabled) {
+      background-color: #cf8917;
     }
 
-    .cta-btn:disabled {
-      background: #5c6f66;
-      color: #b8c4be;
+    .submit-btn:disabled {
+      background-color: #9ca3af;
       cursor: not-allowed;
-      box-shadow: none;
     }
 
-    .sub-action {
-      display: block;
-      text-align: center;
-      margin-top: 0.85rem;
-      color: #b7cfc3;
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 600;
+    @media (max-width: 900px) {
+      .page-wrapper {
+        grid-template-columns: 1fr;
+        padding: 30px 5%;
+        gap: 28px;
+      }
+
+      .left-hero h1 {
+        font-size: 32px;
+      }
     }
 
-    .sub-action:hover {
-      color: var(--white);
-      text-decoration: underline;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 920px) {
-      .dashboard {
+    @media (max-width: 560px) {
+      .info-cards-row,
+      .form-row-2col {
         grid-template-columns: 1fr;
       }
-      .summary-card {
-        position: static;
-      }
-    }
 
-    @media (max-width: 640px) {
-      .track-cards {
-        grid-template-columns: 1fr;
-      }
-      .input-grid {
-        grid-template-columns: 1fr;
-      }
-      .step-line {
-        width: 14px;
+      .nav-links a:not(.nav-cta) {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
-  <!-- TOP NAVIGATION -->
-  <header class="top-bar">
-    <a href="index.html" class="back-link">&larr; Back to Tracks</a>
-    <div class="brand-wrap">
-      <span class="brand-title">GUA LANDAK ATV</span>
-      <span class="brand-sub">DABONG, KELANTAN &bull; 24-FLEET SYSTEM</span>
-    </div>
+  <!-- BLURRED ATV MOUNTAIN BACKGROUND -->
+  <div class="bg-photo"></div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar">
+    <a href="index.html" class="logo">GUA LANDAK ATV</a>
+    <nav class="nav-links">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#tracks">Our Tracks</a>
+      <a href="index.html#about">About Us</a>
+      <a href="index.html#tracks" class="nav-cta">Change Track</a>
+    </nav>
   </header>
 
-  <!-- STEP PROGRESS INDICATOR -->
-  <div class="stepper-wrap">
-    <div class="stepper">
-      <div class="step done">
-        <span class="step-num">&#10003;</span>
-        <span>Choose Track</span>
-      </div>
-      <div class="step-line"></div>
-      <div class="step active">
-        <span class="step-num">2</span>
-        <span>Date, Time &amp; Fleet</span>
-      </div>
-      <div class="step-line"></div>
-      <div class="step">
-        <span class="step-num">3</span>
-        <span>Rider Details</span>
-      </div>
-      <div class="step-line"></div>
-      <div class="step">
-        <span class="step-num">4</span>
-        <span>Confirmation</span>
-      </div>
-    </div>
-  </div>
+  <!-- MAIN SPLIT BOOKING SECTION -->
+  <main class="page-wrapper">
+    <!-- LEFT COLUMN: TITLE, DESCRIPTION & TWO INFO BOXES -->
+    <section class="left-hero">
+      <h1>ATV Slot<br />Booking</h1>
+      <p class="lead" id="hero-track-desc">
+        Complete your ride schedule below. Operating hours are <strong>8:30 AM – 6:00 PM</strong> daily with 24 ATV units shared dynamically across all adventure trails in Dabong, Kelantan.
+      </p>
+      <a href="index.html#tracks" class="change-track-btn">&larr; Choose Different Track</a>
 
-  <!-- MAIN TWO-COLUMN DASHBOARD -->
-  <main class="dashboard">
-    <!-- LEFT COLUMN: CONFIGURATION -->
-    <section class="panel">
-      <h2 class="panel-title">Customize Your Ride Slot</h2>
-      <p class="panel-desc">Operating Hours: <strong>8:30 AM – 6:00 PM</strong> &bull; All 24 ATVs are shared dynamically across all tracks.</p>
+      <div class="info-cards-row">
+        <div class="info-box">
+          <h4>Selected Package</h4>
+          <p id="left-track-info">
+            <strong>Track 1 - Medium</strong><br />
+            Distance: 3 KM &bull; 30 Mins<br />
+            Rate: RM 60 / ATV (1 or 2 pax same price)
+          </p>
+        </div>
 
-      <!-- VISUAL TRACK CARDS -->
-      <span class="section-label">1. Select Adventure Track</span>
-      <div class="track-cards" id="track-card-group">
-        <button type="button" class="track-option selected" data-track="medium">
-          <span class="track-badge">3 KM &bull; 30 Mins</span>
-          <h4>Track 1: Medium</h4>
-          <div class="track-meta">Scenic jungle &amp; river trail</div>
-          <div class="track-price-tag">RM 60 <span class="track-price-sub">1 or 2 pax / ATV (same rate)</span></div>
-        </button>
+        <div class="info-box">
+          <h4>Booked Slots Today</h4>
+          <ul id="busy-list">
+            <li>Loading schedule...</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-        <button type="button" class="track-option" data-track="extreme">
-          <span class="track-badge">6 KM &bull; 1 Hour</span>
-          <h4>Track 2: Extreme</h4>
-          <div class="track-meta">Steep climbs &amp; mud obstacles</div>
-          <div class="track-price-tag">RM 90 <span class="track-price-sub">RM 120 for 2 pax / ATV</span></div>
-        </button>
-
-        <button type="button" class="track-option" data-track="superExtreme">
-          <span class="track-badge">8–9 KM &bull; 1.5 Hrs</span>
-          <h4>Track 3: Super Extreme</h4>
-          <div class="track-meta">Full endurance mountain route</div>
-          <div class="track-price-tag">RM 120 <span class="track-price-sub">RM 150 for 2 pax / ATV</span></div>
-        </button>
+    <!-- RIGHT COLUMN: WHITE BOOKING FORM -->
+    <section class="form-panel">
+      <div class="form-header">
+        <h2>Reserve Your Slot</h2>
+        <span class="selected-package-tag" id="form-track-badge">Track 1 - Medium</span>
       </div>
 
-      <!-- DATE, TIME & QUANTITY INPUTS -->
-      <span class="section-label">2. Schedule &amp; Group Size</span>
-      <div class="input-grid">
-        <div class="field-box">
+      <div class="form-row-2col">
+        <div>
           <label for="booking-date">Booking Date</label>
           <input type="date" id="booking-date" required />
         </div>
 
-        <div class="field-box">
-          <label for="start-time">Preferred Start Time</label>
-          <input type="time" id="start-time" min="08:30" max="17:30" value="09:00" required />
+        <div>
+          <label for="start-time">Start Time</label>
+          <input type="time" id="start-time" value="09:00" required />
+          <span class="field-note">Open: 8:30 AM – 6:00 PM</span>
         </div>
+      </div>
 
-        <div class="field-box">
+      <div class="form-row-2col">
+        <div>
           <label for="atv-count">Number of ATVs (Max 24)</label>
-          <div class="qty-control">
-            <button type="button" class="qty-btn" id="atv-minus">&minus;</button>
-            <input type="number" id="atv-count" min="1" max="24" value="1" required />
-            <button type="button" class="qty-btn" id="atv-plus">+</button>
-          </div>
+          <input type="number" id="atv-count" min="1" max="24" value="1" required />
+          <span class="field-note">Shared 24-ATV fleet</span>
         </div>
 
-        <div class="field-box">
-          <label for="pax-count">Total Participants (Pax)</label>
-          <div class="qty-control">
-            <button type="button" class="qty-btn" id="pax-minus">&minus;</button>
-            <input type="number" id="pax-count" min="1" max="48" value="1" required />
-            <button type="button" class="qty-btn" id="pax-plus">+</button>
-          </div>
+        <div>
+          <label for="pax-count">Total Riders (Pax)</label>
+          <input type="number" id="pax-count" min="1" max="48" value="1" required />
+          <span class="field-note" id="pax-limit-hint">1 to 2 riders allowed</span>
         </div>
       </div>
 
-      <!-- LIVE AVAILABILITY BANNER -->
-      <div id="availability-banner" class="status-pill status-ok">
-        Checking live ATV availability...
+      <!-- OPERATING HOURS & AVAILABILITY STATUS -->
+      <div id="availability-banner" class="status-msg status-ok">
+        Checking availability...
       </div>
 
-      <!-- SHARED 24-ATV BUSY SCHEDULE -->
-      <div class="fleet-card">
-        <div class="fleet-header">
-          <span>Active Bookings on Selected Date (Shared 24-ATV Pool)</span>
-          <span id="fleet-date-label">Today</span>
-        </div>
-        <ul class="fleet-list" id="busy-list"></ul>
-      </div>
-    </section>
+      <!-- CLEAR CALCULATION TABLE -->
+      <table class="summary-table">
+        <tr>
+          <td>Start &rarr; End Time</td>
+          <td id="end-time-display">9:00 AM &rarr; 9:30 AM</td>
+        </tr>
+        <tr>
+          <td>Pricing Breakdown</td>
+          <td id="pax-note">1 ATV &times; RM 60</td>
+        </tr>
+        <tr class="total-row">
+          <td>Estimated Total</td>
+          <td id="total-price-display">RM 60</td>
+        </tr>
+      </table>
 
-    <!-- RIGHT COLUMN: LIVE BOOKING RECEIPT -->
-    <aside class="summary-card">
-      <div class="summary-top">
-        <span class="summary-tag">Live Booking Summary</span>
-        <h3 id="summary-track-name">Track 1 - Medium</h3>
-      </div>
-
-      <div class="summary-rows">
-        <div class="s-row">
-          <span class="s-label">Date</span>
-          <span class="s-val" id="summary-date">-</span>
-        </div>
-        <div class="s-row">
-          <span class="s-label">Start &rarr; End Time</span>
-          <span class="s-val" id="end-time-display">09:00 &rarr; 09:30</span>
-        </div>
-        <div class="s-row">
-          <span class="s-label">Duration &amp; Distance</span>
-          <span class="s-val" id="summary-specs">30 Mins &bull; 3 KM</span>
-        </div>
-        <div class="s-row">
-          <span class="s-label">Fleet &amp; Riders</span>
-          <span class="s-val" id="summary-qty">1 ATV &bull; 1 Pax</span>
-        </div>
-      </div>
-
-      <div class="breakdown-box" id="pax-note">
-        1 ATV(s) &times; RM 60 (1 pax)
-      </div>
-
-      <div class="total-banner">
-        <span>Estimated Total</span>
-        <strong id="total-price-display">RM 60</strong>
-      </div>
-
-      <button type="button" id="proceed-btn" class="cta-btn">
-        Continue to Customer Details &rarr;
+      <button type="button" id="proceed-btn" class="submit-btn">
+        Proceed to Rider Details
       </button>
-      <a href="index.html" class="sub-action">Change Track on Homepage</a>
-    </aside>
+    </section>
   </main>
 
   <script>
     const TOTAL_ATV = 24;
-    const OPEN_MINUTES = 8 * 60 + 30;  // 08:30
-    const CLOSE_MINUTES = 18 * 60;     // 18:00
+    const OPEN_MINUTES = 8 * 60 + 30;  // 08:30 AM
+    const CLOSE_MINUTES = 18 * 60;     // 06:00 PM
 
     const TRACKS = {
       medium: {
         name: "Track 1 - Medium",
-        specs: "30 Mins • 3 KM",
+        distance: "3 KM",
+        durationText: "30 Mins",
         duration: 30,
         singlePrice: 60,
-        doublePrice: 60
+        doublePrice: 60,
+        rateSummary: "RM 60 / ATV (1 or 2 pax same price)"
       },
       extreme: {
         name: "Track 2 - Extreme",
-        specs: "1 Hour • 6 KM",
+        distance: "6 KM",
+        durationText: "1 Hour",
         duration: 60,
         singlePrice: 90,
-        doublePrice: 120
+        doublePrice: 120,
+        rateSummary: "RM 90 (1 pax) / RM 120 (2 pax per ATV)"
       },
       superExtreme: {
         name: "Track 3 - Super Extreme",
-        specs: "1.5 Hours • 8–9 KM",
+        distance: "8–9 KM",
+        durationText: "1.5 Hours",
         duration: 90,
         singlePrice: 120,
-        doublePrice: 150
+        doublePrice: 150,
+        rateSummary: "RM 120 (1 pax) / RM 150 (2 pax per ATV)"
       }
     };
 
     const todayStr = new Date().toISOString().split("T")[0];
 
-    // Mock shared fleet bookings across ALL tracks (24 ATVs total pool)
+    // Shared 24-ATV bookings across all tracks
     let existingBookings = [
-      { date: todayStr, trackName: "Track 1 - Medium", startTime: "09:00", endTime: "09:30", atvUsed: 6 },
-      { date: todayStr, trackName: "Track 2 - Extreme", startTime: "09:15", endTime: "10:15", atvUsed: 4 },
-      { date: todayStr, trackName: "Track 3 - Super Extreme", startTime: "10:30", endTime: "12:00", atvUsed: 24 }
+      { date: todayStr, trackName: "Track 1", startTime: "09:00", endTime: "09:30", atvUsed: 6 },
+      { date: todayStr, trackName: "Track 2", startTime: "09:15", endTime: "10:15", atvUsed: 4 },
+      { date: todayStr, trackName: "Track 3", startTime: "10:30", endTime: "12:00", atvUsed: 24 }
     ];
 
     let bookingState = {
@@ -775,9 +507,182 @@
 
     function timeToMinutes(timeStr) {
       if (!timeStr || !timeStr.includes(":")) return null;
-      const [h, m] = timeStr.split(":").map(Number);
+      const parts = timeStr.split(":");
+      const h = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      if (isNaN(h) || isNaN(m)) return null;
       return h * 60 + m;
     }
 
     function minutesToTime(totalMins) {
-      const h = String(Math.floor(totalMins 
+      const h = String(Math.floor(totalMins / 60) % 24).padStart(2, "0");
+      const m = String(totalMins % 60).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
+    function format12Hour(time24) {
+      const [hStr, mStr] = time24.split(":");
+      let h = parseInt(hStr, 10);
+      const ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return `${h}:${mStr} ${ampm}`;
+    }
+
+    function loadTrackFromMember1() {
+      const savedData = sessionStorage.getItem("selectedTrack");
+      if (!savedData) return;
+
+      try {
+        const parsed = JSON.parse(savedData);
+        const nameLower = (parsed.name || "").toLowerCase();
+        const priceNum = Number(parsed.price) || 0;
+
+        if (nameLower.includes("super") || nameLower.includes("3") || priceNum === 120) {
+          bookingState.track = "superExtreme";
+        } else if (nameLower.includes("extreme") || nameLower.includes("2") || priceNum === 90) {
+          bookingState.track = "extreme";
+        } else {
+          bookingState.track = "medium";
+        }
+      } catch (err) {
+        console.error("Failed to read selectedTrack:", err);
+      }
+    }
+
+    function getRemainingAtvs(date, startMins, endMins) {
+      let overlappingUsed = 0;
+
+      existingBookings.forEach((b) => {
+        if (b.date !== date) return;
+        const bStart = timeToMinutes(b.startTime);
+        const bEnd = timeToMinutes(b.endTime);
+
+        if (startMins < bEnd && endMins > bStart) {
+          overlappingUsed += b.atvUsed;
+        }
+      });
+
+      return Math.max(0, TOTAL_ATV - overlappingUsed);
+    }
+
+    function renderBusySchedule(date) {
+      const list = document.getElementById("busy-list");
+      if (!list) return;
+
+      const dayBookings = existingBookings.filter((b) => b.date === date);
+      if (dayBookings.length === 0) {
+        list.innerHTML = "<li>No bookings yet — all 24 ATVs free</li>";
+        return;
+      }
+
+      list.innerHTML = dayBookings
+        .map((b) => `<li><strong>${b.startTime}–${b.endTime}</strong>: ${b.atvUsed} ATVs (${b.trackName})</li>`)
+        .join("");
+    }
+
+    function calculatePrice(trackKey, atvCount, paxCount) {
+      const track = TRACKS[trackKey];
+      const doubleAtvs = Math.max(0, Math.min(atvCount, paxCount - atvCount));
+      const singleAtvs = Math.max(0, atvCount - doubleAtvs);
+      return (doubleAtvs * track.doublePrice) + (singleAtvs * track.singlePrice);
+    }
+
+    function updateBookingUI(enforceInputValues) {
+      const track = TRACKS[bookingState.track];
+      bookingState.trackName = track.name;
+
+      // Update track info in left box & form header
+      document.getElementById("form-track-badge").textContent = track.name;
+      document.getElementById("left-track-info").innerHTML =
+        `<strong>${track.name}</strong><br />` +
+        `Distance: ${track.distance} &bull; ${track.durationText}<br />` +
+        `Rate: ${track.rateSummary}`;
+
+      renderBusySchedule(bookingState.date);
+
+      const paxInput = document.getElementById("pax-count");
+      const maxAllowedPax = bookingState.atvCount * 2;
+      paxInput.min = bookingState.atvCount;
+      paxInput.max = maxAllowedPax;
+      document.getElementById("pax-limit-hint").textContent = `${bookingState.atvCount} to ${maxAllowedPax} riders allowed`;
+
+      if (enforceInputValues) {
+        if (!bookingState.paxCount || bookingState.paxCount < bookingState.atvCount) {
+          bookingState.paxCount = bookingState.atvCount;
+        } else if (bookingState.paxCount > maxAllowedPax) {
+          bookingState.paxCount = maxAllowedPax;
+        }
+        paxInput.value = bookingState.paxCount;
+      }
+
+      const effectivePax = Math.min(
+        maxAllowedPax,
+        Math.max(bookingState.atvCount, bookingState.paxCount || bookingState.atvCount)
+      );
+      const isPaxOutOfRange =
+        bookingState.paxCount < bookingState.atvCount || bookingState.paxCount > maxAllowedPax;
+
+      const startMins = timeToMinutes(bookingState.startTime);
+      const banner = document.getElementById("availability-banner");
+      const endTimeDisplay = document.getElementById("end-time-display");
+      const proceedBtn = document.getElementById("proceed-btn");
+
+      if (startMins !== null) {
+        const endMins = startMins + track.duration;
+        bookingState.endTime = minutesToTime(endMins);
+        bookingState.remainingAtvs = getRemainingAtvs(bookingState.date, startMins, endMins);
+
+        const start12 = format12Hour(bookingState.startTime);
+        const end12 = format12Hour(bookingState.endTime);
+
+        if (startMins < OPEN_MINUTES || startMins >= CLOSE_MINUTES) {
+          bookingState.isValidSlot = false;
+          endTimeDisplay.textContent = `${start12} → ${end12} (Closed)`;
+          banner.className = "status-msg status-closed";
+          banner.textContent = `Closed at ${start12}. Operating hours are 8:30 AM – 6:00 PM only.`;
+        } else if (endMins > CLOSE_MINUTES) {
+          bookingState.isValidSlot = false;
+          endTimeDisplay.textContent = `${start12} → ${end12} (Past 6:00 PM)`;
+          banner.className = "status-msg status-closed";
+          banner.textContent = `Closed before session ends (${end12}). Please pick an earlier time to finish by 6:00 PM.`;
+        } else if (bookingState.atvCount > bookingState.remainingAtvs) {
+          bookingState.isValidSlot = false;
+          endTimeDisplay.textContent = `${start12} → ${end12}`;
+          banner.className = "status-msg status-closed";
+          banner.textContent = `Not enough ATVs across all tracks for ${start12}–${end12}. Only ${bookingState.remainingAtvs} of ${TOTAL_ATV} ATVs left.`;
+        } else if (isPaxOutOfRange) {
+          bookingState.isValidSlot = false;
+          endTimeDisplay.textContent = `${start12} → ${end12}`;
+          banner.className = "status-msg status-closed";
+          banner.textContent = `For ${bookingState.atvCount} ATV(s), riders must be between ${bookingState.atvCount} and ${maxAllowedPax} pax.`;
+        } else {
+          bookingState.isValidSlot = true;
+          endTimeDisplay.textContent = `${start12} → ${end12}`;
+          banner.className = "status-msg status-ok";
+          banner.textContent = `Available: ${bookingState.remainingAtvs} of ${TOTAL_ATV} ATVs remaining across all tracks.`;
+        }
+      }
+
+      proceedBtn.disabled = !bookingState.isValidSlot;
+
+      bookingState.totalPrice = calculatePrice(bookingState.track, bookingState.atvCount, effectivePax);
+      document.getElementById("total-price-display").textContent = `RM ${bookingState.totalPrice}`;
+
+      const paxNote = document.getElementById("pax-note");
+      const doubleAtvs = Math.max(0, Math.min(bookingState.atvCount, effectivePax - bookingState.atvCount));
+      const singleAtvs = bookingState.atvCount - doubleAtvs;
+
+      if (bookingState.track === "medium") {
+        paxNote.textContent = `${bookingState.atvCount} ATV × RM 60 (${effectivePax} pax)`;
+      } else {
+        paxNote.textContent = `${singleAtvs} single (RM ${track.singlePrice}) + ${doubleAtvs} 2-pax (RM ${track.doublePrice})`;
+      }
+
+      sessionStorage.setItem("bookingDetails", JSON.stringify({
+        ...bookingState,
+        paxCount: effectivePax
+      }));
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      
