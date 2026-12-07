@@ -1,26 +1,44 @@
-// 1. Base Configuration (24 ATVs shared across all tracks, operating hours 8:30 AM - 6:00 PM)
 const TOTAL_ATV = 24;
-const OPEN_MINUTES = 8 * 60 + 30;  // 08:30 (510 mins)
-const CLOSE_MINUTES = 18 * 60;     // 18:00 (1080 mins)
+const OPEN_MINUTES = 8 * 60 + 30;  // 08:30
+const CLOSE_MINUTES = 18 * 60;     // 18:00
 
 const TRACKS = {
-  medium: { name: "Track 1 (Medium)", duration: 30, singlePrice: 60, doublePrice: null },
-  extreme: { name: "Track 2 (Extreme)", duration: 60, singlePrice: 90, doublePrice: 120 },
-  superExtreme: { name: "Track 3 (Super Extreme)", duration: 90, singlePrice: 120, doublePrice: 150 }
+  medium: {
+    name: "Track 1 - Medium",
+    duration: 30,
+    singlePrice: 60,
+    doublePrice: 60,
+    rateLabel: "RM60 / ATV (1 or 2 pax same price)"
+  },
+  extreme: {
+    name: "Track 2 - Extreme",
+    duration: 60,
+    singlePrice: 90,
+    doublePrice: 120,
+    rateLabel: "RM90 (1 pax) | RM120 (2 pax)"
+  },
+  superExtreme: {
+    name: "Track 3 - Super Extreme",
+    duration: 90,
+    singlePrice: 120,
+    doublePrice: 150,
+    rateLabel: "RM120 (1 pax) | RM150 (2 pax)"
+  }
 };
 
-// Mock existing bookings across ALL tracks (to be connected with Google Sheets backend)
+const todayStr = new Date().toISOString().split("T")[0];
+
+// Mock shared fleet bookings across ALL tracks (24 ATVs total pool)
 let existingBookings = [
-  { date: new Date().toISOString().split("T")[0], track: "medium", startTime: "09:00", endTime: "09:30", atvUsed: 6 },
-  { date: new Date().toISOString().split("T")[0], track: "extreme", startTime: "09:15", endTime: "10:15", atvUsed: 4 },
-  { date: new Date().toISOString().split("T")[0], track: "superExtreme", startTime: "10:30", endTime: "12:00", atvUsed: 24 }
+  { date: todayStr, trackName: "Track 1 - Medium", startTime: "09:00", endTime: "09:30", atvUsed: 6 },
+  { date: todayStr, trackName: "Track 2 - Extreme", startTime: "09:15", endTime: "10:15", atvUsed: 4 },
+  { date: todayStr, trackName: "Track 3 - Super Extreme", startTime: "10:30", endTime: "12:00", atvUsed: 24 }
 ];
 
-// Current user selection state (saved to sessionStorage for Member 4)
 let bookingState = {
   track: "medium",
-  trackName: "Track 1 (Medium)",
-  date: new Date().toISOString().split("T")[0],
+  trackName: "Track 1 - Medium",
+  date: todayStr,
   startTime: "09:00",
   endTime: "09:30",
   atvCount: 1,
@@ -30,7 +48,6 @@ let bookingState = {
   totalPrice: 60
 };
 
-// 2. Helper: Convert "HH:MM" to minutes from midnight & back
 function timeToMinutes(timeStr) {
   if (!timeStr || !timeStr.includes(":")) return null;
   const [h, m] = timeStr.split(":").map(Number);
@@ -43,7 +60,6 @@ function minutesToTime(totalMins) {
   return `${h}:${m}`;
 }
 
-// 3. Load Track Selected from Member 1's sessionStorage
 function loadTrackFromMember1() {
   const savedData = sessionStorage.getItem("selectedTrack");
   if (!savedData) return;
@@ -54,7 +70,7 @@ function loadTrackFromMember1() {
     const durStr = String(parsed.duration || "");
 
     let matchedKey = "medium";
-    if (nameLower.includes("super") || nameLower.includes("3") || durStr.includes("90") || durStr.includes("1.30") || durStr.includes("1.5")) {
+    if (nameLower.includes("super") || nameLower.includes("3") || durStr.includes("90") || durStr.includes("1.5")) {
       matchedKey = "superExtreme";
     } else if (nameLower.includes("extreme") || nameLower.includes("2") || durStr.includes("60") || durStr.includes("1 hour")) {
       matchedKey = "extreme";
@@ -64,11 +80,10 @@ function loadTrackFromMember1() {
     const dropdown = document.getElementById("preview-track");
     if (dropdown) dropdown.value = matchedKey;
   } catch (err) {
-    console.error("Failed to read selectedTrack:", err);
+    console.error("Failed to load selectedTrack:", err);
   }
 }
 
-// 4. Calculate Remaining ATVs Across ALL Tracks for Overlapping Time Window
 function getRemainingAtvs(date, startMins, endMins) {
   let overlappingUsed = 0;
 
@@ -77,7 +92,6 @@ function getRemainingAtvs(date, startMins, endMins) {
     const bStart = timeToMinutes(b.startTime);
     const bEnd = timeToMinutes(b.endTime);
 
-    // Check if booking time intervals overlap
     if (startMins < bEnd && endMins > bStart) {
       overlappingUsed += b.atvUsed;
     }
@@ -86,29 +100,38 @@ function getRemainingAtvs(date, startMins, endMins) {
   return Math.max(0, TOTAL_ATV - overlappingUsed);
 }
 
-// 5. Calculate Exact Price Based on Track, ATVs, and Pax
-function calculatePrice(trackKey, atvCount, paxCount) {
-  const track = TRACKS[trackKey];
+function renderBusySchedule(date) {
+  const list = document.getElementById("busy-list");
+  if (!list) return;
 
-  // Track 1: 1 rider per ATV only (RM60/ATV)
-  if (!track.doublePrice) {
-    return track.singlePrice * atvCount;
+  const dayBookings = existingBookings.filter((b) => b.date === date);
+  if (dayBookings.length === 0) {
+    list.innerHTML = "<li>No bookings yet on this date — all 24 ATVs are available.</li>";
+    return;
   }
 
-  // Track 2 & Track 3: Up to 2 riders per ATV
+  list.innerHTML = dayBookings
+    .map((b) => `<li><strong>${b.startTime} – ${b.endTime}</strong>: ${b.atvUsed} ATVs booked (${b.trackName})</li>`)
+    .join("");
+}
+
+function calculatePrice(trackKey, atvCount, paxCount) {
+  const track = TRACKS[trackKey];
   const doubleAtvs = Math.max(0, Math.min(atvCount, paxCount - atvCount));
   const singleAtvs = Math.max(0, atvCount - doubleAtvs);
   return (doubleAtvs * track.doublePrice) + (singleAtvs * track.singlePrice);
 }
 
-// 6. Master UI & Calculation Update
 function updateBookingUI() {
   const track = TRACKS[bookingState.track];
   bookingState.trackName = track.name;
 
-  // Enforce logical participant limits based on selected track & ATV count
+  document.getElementById("rate-badge").textContent = track.rateLabel;
+  renderBusySchedule(bookingState.date);
+
+  // All tracks allow 1 to 2 riders per ATV unit
   const paxInput = document.getElementById("pax-count");
-  const maxAllowedPax = track.doublePrice ? bookingState.atvCount * 2 : bookingState.atvCount;
+  const maxAllowedPax = bookingState.atvCount * 2;
   paxInput.min = bookingState.atvCount;
   paxInput.max = maxAllowedPax;
 
@@ -120,57 +143,54 @@ function updateBookingUI() {
     paxInput.value = bookingState.paxCount;
   }
 
-  // Calculate start & end time
+  // Time & shared 24-ATV calculation
   const startMins = timeToMinutes(bookingState.startTime);
   const banner = document.getElementById("availability-banner");
   const endTimeDisplay = document.getElementById("end-time-display");
+  const proceedBtn = document.getElementById("proceed-btn");
 
   if (startMins !== null) {
     const endMins = startMins + track.duration;
     bookingState.endTime = minutesToTime(endMins);
     bookingState.remainingAtvs = getRemainingAtvs(bookingState.date, startMins, endMins);
 
-    // Validate operating hours (8:30 AM - 6:00 PM) & shared 24 ATV pool
     if (startMins < OPEN_MINUTES || endMins > CLOSE_MINUTES) {
       bookingState.isValidSlot = false;
-      endTimeDisplay.textContent = `${bookingState.startTime} - ${bookingState.endTime} (Exceeds 6:00 PM)`;
-      banner.style.background = "#fee2e2";
-      banner.style.color = "#991b1b";
-      banner.textContent = `Operating hours are 8:30 AM - 6:00 PM. Please choose an earlier start time for ${track.name}.`;
+      endTimeDisplay.textContent = `${bookingState.startTime} → ${bookingState.endTime} (Past 6:00 PM)`;
+      banner.className = "status-banner status-error";
+      banner.textContent = `Operating hours are 8:30 AM – 6:00 PM. Please select an earlier start time for ${track.name}.`;
     } else if (bookingState.atvCount > bookingState.remainingAtvs) {
       bookingState.isValidSlot = false;
-      endTimeDisplay.textContent = `${bookingState.startTime} - ${bookingState.endTime}`;
-      banner.style.background = "#fee2e2";
-      banner.style.color = "#991b1b";
-      banner.textContent = `Insufficient ATVs across all tracks for ${bookingState.startTime} - ${bookingState.endTime}. Only ${bookingState.remainingAtvs} of ${TOTAL_ATV} ATVs remaining.`;
+      endTimeDisplay.textContent = `${bookingState.startTime} → ${bookingState.endTime}`;
+      banner.className = "status-banner status-error";
+      banner.textContent = `Not enough ATVs available across all tracks for ${bookingState.startTime}–${bookingState.endTime}. Only ${bookingState.remainingAtvs} of ${TOTAL_ATV} ATVs left.`;
     } else {
       bookingState.isValidSlot = true;
-      endTimeDisplay.textContent = `${bookingState.startTime} - ${bookingState.endTime}`;
-      banner.style.background = "#e8f5e9";
-      banner.style.color = "#1b5e20";
-      banner.textContent = `Available: ${bookingState.remainingAtvs} of ${TOTAL_ATV} ATVs remaining across all tracks for ${bookingState.startTime} - ${bookingState.endTime}.`;
+      endTimeDisplay.textContent = `${bookingState.startTime} → ${bookingState.endTime} (${track.duration} mins)`;
+      banner.className = "status-banner status-ok";
+      banner.textContent = `Available: ${bookingState.remainingAtvs} of ${TOTAL_ATV} ATVs remaining across all tracks for ${bookingState.startTime}–${bookingState.endTime}.`;
     }
   }
 
-  // Calculate & display accurate total price
+  proceedBtn.disabled = !bookingState.isValidSlot;
+
+  // Price & rider breakdown
   bookingState.totalPrice = calculatePrice(bookingState.track, bookingState.atvCount, bookingState.paxCount);
   document.getElementById("total-price-display").textContent = `RM ${bookingState.totalPrice}`;
 
-  // Update participant hint text
   const paxNote = document.getElementById("pax-note");
-  if (!track.doublePrice) {
-    paxNote.textContent = `Track 1 (Medium) allows 1 rider per ATV only (${bookingState.atvCount} ATV = ${bookingState.paxCount} pax).`;
+  const doubleAtvs = Math.max(0, Math.min(bookingState.atvCount, bookingState.paxCount - bookingState.atvCount));
+  const singleAtvs = bookingState.atvCount - doubleAtvs;
+
+  if (bookingState.track === "medium") {
+    paxNote.textContent = `${bookingState.atvCount} ATV(s) × RM60 (${bookingState.paxCount} pax — same rate for 1 or 2 riders)`;
   } else {
-    const doubleAtvs = Math.max(0, Math.min(bookingState.atvCount, bookingState.paxCount - bookingState.atvCount));
-    const singleAtvs = bookingState.atvCount - doubleAtvs;
-    paxNote.textContent = `${singleAtvs} single-rider ATV (RM${track.singlePrice}) + ${doubleAtvs} 2-rider ATV (RM${track.doublePrice}).`;
+    paxNote.textContent = `${singleAtvs} single ATV (RM${track.singlePrice}) + ${doubleAtvs} 2-rider ATV (RM${track.doublePrice})`;
   }
 
-  // Save updated state in sessionStorage for Member 4
   sessionStorage.setItem("bookingDetails", JSON.stringify(bookingState));
 }
 
-// 7. Event Listeners
 document.addEventListener("DOMContentLoaded", () => {
   loadTrackFromMember1();
 
@@ -179,10 +199,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const timeInput = document.getElementById("start-time");
   const atvInput = document.getElementById("atv-count");
   const paxInput = document.getElementById("pax-count");
+  const proceedBtn = document.getElementById("proceed-btn");
 
-  // Sync dropdown value to state immediately
   bookingState.track = trackSelect.value;
-
   dateInput.value = bookingState.date;
   dateInput.min = bookingState.date;
 
@@ -212,6 +231,20 @@ document.addEventListener("DOMContentLoaded", () => {
   paxInput.addEventListener("input", (e) => {
     bookingState.paxCount = parseInt(e.target.value, 10) || 1;
     updateBookingUI();
+  });
+
+  proceedBtn.addEventListener("click", () => {
+    if (!bookingState.isValidSlot) return;
+    sessionStorage.setItem("bookingDetails", JSON.stringify(bookingState));
+    alert(
+      `Slot Confirmed!\n\n` +
+      `Track: ${bookingState.trackName}\n` +
+      `Date: ${bookingState.date}\n` +
+      `Time: ${bookingState.startTime} - ${bookingState.endTime}\n` +
+      `ATVs: ${bookingState.atvCount} unit(s) | Pax: ${bookingState.paxCount}\n` +
+      `Total: RM ${bookingState.totalPrice}\n\n` +
+      `(Ready to link to Member 3's Customer Form page)`
+    );
   });
 
   updateBookingUI();
