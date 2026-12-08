@@ -343,9 +343,9 @@ if (!booking) {
 // BUSINESS SETTINGS
 // Replace these with the real business details later.
 
-const BUSINESS_WHATSAPP = "60123456789";
+const BUSINESS_WHATSAPP = "601110250245";
 
-const ATV_LOCATION = "<div class="container">
+const ATV_MAP_LINK = "https://maps.app.goo.gl/HiXRjE2drsjDCM2a8?g_st=awb";
 
     <h1>Complete Your Booking</h1>
     <p>Please fill in your details to continue.</p>
@@ -496,27 +496,22 @@ const ATV_LOCATION = "<div class="container">
 
 
         <!-- GOOGLE MAPS -->
+     
         <div class="card">
 
-            <h2>Our ATV Location</h2>
+             <h2>Our ATV Location</h2>
 
-            <p>Find our location using Google Maps.</p>
+             <p>Click below to find our ATV location.</p>
 
-            <iframe
-                id="mapFrame"
-                loading="lazy"
-                allowfullscreen>
-            </iframe>
+             <a
+               id="mapLink"
+               class="map-button"
+               target="_blank"
+               rel="noopener">
+               Get Directions
+    </a>
 
-            <a
-                id="mapLink"
-                class="map-button"
-                target="_blank"
-                rel="noopener">
-                Get Directions
-            </a>
-
-        </div>
+</div>
 
 
         <!-- WHATSAPP -->
@@ -638,15 +633,10 @@ document.getElementById("confirmationForm")
 
     // GOOGLE MAPS
 
-    const mapQuery = encodeURIComponent(ATV_LOCATION);
+   const ATV_MAP_LINK = "https://maps.app.goo.gl/HiXRjE2drsjDCM2a8?g_st=awb";
 
-    document.getElementById("mapFrame").src =
-        "https://www.google.com/maps?q=" +
-        mapQuery + "&output=embed";
-
-    document.getElementById("mapLink").href =
-        "https://www.google.com/maps/search/?api=1&query=" +
-        mapQuery;
+   document.getElementById("mapLink").href = ATV_MAP_LINK;
+   document.getElementById("mapFrame").style.display = "none";
 
     // SHOW SUMMARY
 
@@ -793,15 +783,12 @@ document.getElementById("confirmationForm")
 
     // GOOGLE MAPS
 
-    const mapQuery = encodeURIComponent(ATV_LOCATION);
+   
+   document.getElementById("mapLink").href =
+    ATV_MAP_LINK;
 
-    document.getElementById("mapFrame").src =
-        "https://www.google.com/maps?q=" +
-        mapQuery + "&output=embed";
-
-    document.getElementById("mapLink").href =
-        "https://www.google.com/maps/search/?api=1&query=" +
-        mapQuery;
+    document.getElementById("mapFrame").style.display =
+    "none";
 
     // SHOW SUMMARY
 
