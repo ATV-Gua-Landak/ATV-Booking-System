@@ -278,4 +278,48 @@ footer h3 {
     .track-container {
         grid-template-columns: 1fr;
     }
+
+    /* Contact Us Section */
+    .contact-section {
+        padding: 60px 20px;
+        text-align: center;
+        background-color: #f5f3ec;
+    }
+
+    .contact-section h2 {
+        color: #173d2b;
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .contact-container {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+    .contact-card {
+        background: white;
+        padding: 25px;
+        width: 250px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .contact-card h3 {
+        color: #173d2b;
+    }
+
+    .contact-card a {
+        display: inline-block;
+        background: #25D366;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-top: 10px;
+        font-weight: bold;
+    }
 }
