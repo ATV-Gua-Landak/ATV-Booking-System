@@ -941,8 +941,18 @@
         atvUsed: state.atvCount
       });
       modal.classList.remove("open");
-      updateUI(true);
-    });
+     sessionStorage.setItem(
+        "bookingDetails",
+        JSON.stringify({
+            ...state,
+            trackName: state.trackName.split(" - ")[0]
+        })
+    );
+
+    // Redirect to Member 4 confirmation page
+    window.location.href = "confirmation.html";
+
+});
 
     modal.addEventListener("click", (e) => {
       if (e.target === modal) modal.classList.remove("open");
