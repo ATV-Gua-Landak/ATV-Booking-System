@@ -1,1 +1,165 @@
 
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f3;
+    color: #333;
+    line-height: 1.6;
+    padding: 30px 15px;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+/* MAIN TITLE */
+h1 {
+    text-align: center;
+    color: #294b32;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+/* CARD DESIGN */
+.card {
+    background-color: #ffffff;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+    color: #294b32;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #527d59;
+}
+
+/* CHECKBOX */
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.checkbox-group input {
+    margin-top: 6px;
+}
+
+/* BUTTONS */
+button,
+.map-button {
+    display: inline-block;
+    width: 100%;
+    padding: 13px;
+    background-color: #355e3b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover,
+.map-button:hover {
+    background-color: #25452b;
+}
+
+/* BOOKING SUMMARY */
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.summary-item strong {
+    color: #294b32;
+}
+
+/* PAYMENT INFORMATION */
+.payment-info {
+    background-color: #f1f6f0;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+/* GOOGLE MAPS */
+.map-button {
+    margin-top: 15px;
+}
+
+/* WHATSAPP BUTTON */
+.whatsapp-button {
+    background-color: #25D366;
+    margin-top: 15px;
+}
+
+.whatsapp-button:hover {
+    background-color: #1da851;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .summary-item {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+}
+
