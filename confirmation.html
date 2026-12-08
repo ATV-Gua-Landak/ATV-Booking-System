@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATV Booking Confirmation</title>
+    <link rel="stylesheet" href="css/confirmation.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f2;
+            margin: 0;
+            padding: 25px 15px;
+            color: #26382b;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        h1, h2 {
+            color: #294d35;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        .safety-box, .payment-option {
+            background: #f3f6f1;
+            padding: 15px;
+            border-radius: 9px;
+            margin-top: 12px;
+        }
+
+        .safety-box li {
+            margin-bottom: 10px;
+        }
+
+        .agreement {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-weight: normal;
+        }
+
+        .agreement input {
+            margin-top: 4px;
+        }
+
+        .payment-option label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: normal;
+            margin: 8px 0;
+        }
+
+        button, .map-button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #294d35;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .whatsapp-button {
+            background: #25D366;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .summary-row span:first-child {
+            color: #666;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #294d35;
+            margin-top: 15px;
+        }
+
+        #bookingSummary {
+            display: none;
+        }
+
+        .success {
+            text-align: center;
+            color: #21834b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Complete Your Booking</h1>
+    <p>Please fill in your details to continue.</p>
+
+    <!-- CUSTOMER INFORMATION FORM -->
+    <form id="confirmationForm">
+
+        <div class="card">
+
+            <h2>Customer Information</h2>
+
+            <label for="customerName">Full Name</label>
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="customerPhone">WhatsApp Number</label>
+            <input
+                type="tel"
+                id="customerPhone"
+                placeholder="e.g. 0123456789"
+                pattern="[0-9+\-\s]{9,16}"
+                required
+            >
+
+        </div>
+
+        <!-- SAFETY PRECAUTIONS -->
+        <div class="card">
+
+            <h2>Safety Precautions</h2>
+
+            <div class="safety-box">
+
+                <ul>
+                    <li>Wear a helmet throughout the activity.</li>
+                    <li>Follow all staff instructions.</li>
+                    <li>Do not drive recklessly.</li>
+                    <li>Follow the designated ATV route.</li>
+                    <li>Follow all safety rules during the activity.</li>
+                </ul>
+
+                <label class="agreement">
+                    <input
+                        type="checkbox"
+                        id="safetyAgree"
+                        required
+                    >
+                    I have read and agreed to the safety precautions.
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- PAYMENT METHOD -->
+        <div class="card">
+
+            <h2>Payment Information</h2>
+
+            <div class="payment-option">
+
+                <h3>Choose Payment Method</h3>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="Cash"
+                        required
+                    >
+                    Cash Payment
+                </label>
+
+                <p>Payment can be made at the ATV location.</p>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="QR"
+                        required
+                    >
+                    QR Payment
+                </label>
+
+                <p>Scan the QR code provided at the location.</p>
+
+            </div>
+
+            <p><strong>Note:</strong> Payment is made at the location.</p>
+
+        </div>
+
+        <button type="submit" id="submitButton">
+            Submit Booking
+        </button>
+
+    </form>
+
+
+    <!-- BOOKING SUMMARY -->
+    <section id="bookingSummary">
+
+        <div class="card">
+
+            <h1 class="success">Booking Details Submitted!</h1>
+
+            <p>Please review your booking information.</p>
+
+            <h2>Booking Summary</h2>
+
+            <div class="summary-row">
+                <span>Booking ID</span>
+                <strong id="summaryID"></strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Customer Name</span>
+                <strong id="summaryName"></strong>
+            </div>
+
+            <div class="summary-row">
+                <span>WhatsApp</span>
+                <strong id="summaryPhone"></strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Track</span>
+                <strong id="summaryTrack"></strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Date</span>
+                <strong id="summaryDate"></strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Start Time</span>
+                <strong id="summaryStart"></strong>
+            </div>
+
+            <div class="summary-row">
+                <span>End Time</span>
+                <strong id="summaryEnd"></strong>
+            </div>
+
+            <div class="summary-row">
+                <span>ATV Quantity</span>
+                <strong id="summaryATV"></strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Participants</span>
+                <strong id="summaryPax"></strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Payment Method</span>
+                <strong id="summaryPayment"></strong>
+            </div>
+
+            <p class="total">
+                Total Price: RM <span id="summaryPrice"></span>
+            </p>
+
+            <p>Payment is made at the ATV location.</p>
+
+        </div>
+
+
+        <!-- GOOGLE MAPS -->
+        <div class="card">
+
+            <h2>Our ATV Location</h2>
+
+            <p>Click below to find our ATV location.</p>
+
+            <a
+                id="mapLink"
+                class="map-button"
+                target="_blank"
+                rel="noopener">
+                Get Directions
+            </a>
+
+        </div>
+
+
+        <!-- WHATSAPP -->
+        <div class="card">
+
+            <h2>Send Booking to WhatsApp</h2>
+
+            <p>
+                Send your booking details to our team through WhatsApp.
+            </p>
+
+            <button
+                type="button"
+                class="whatsapp-button"
+                id="whatsappButton">
+                Send to WhatsApp
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+// ========================================
+// 1. GET BOOKING DETAILS FROM MEMBER 2
+// ========================================
+
+const booking = JSON.parse(
+    sessionStorage.getItem("bookingDetails") || "null"
+);
+
+if (!booking) {
+    alert("Booking details not found. Please select your track and booking slot again.");
+    window.location.href = "slot-booking.html";
+}
+
+
+// ========================================
+// 2. BUSINESS SETTINGS
+// ========================================
+
+// Member 3 Google Apps Script Web App URL
+const API_URL = "https://script.google.com/macros/s/AKfycbyjTT7ngOJnybyEQGvy2mk07dqCq5882kBI8XaKpaOAMtsHzGO8JSUemi9ltW-EcuHe/exec";
+
+// Business WhatsApp number
+
+const BUSINESS_WHATSAPP = "601110250245";
+
+// Google Maps link
+const ATV_MAP_LINK = "https://maps.app.goo.gl/HiXRjE2drsjDCM2a8?g_st=awb";
+
+// Set Google Maps link
+document.getElementById("mapLink").href = ATV_MAP_LINK;
+
+
+// ========================================
+// 3. CONVERT TRACK NAME INTO PACKAGE NAME
+// ========================================
+
+function getPackageName(trackName) {
+
+    // Example:
+    // "Track 1 - Medium" becomes "Medium"
+    // "Track 2 - Extreme" becomes "Extreme"
+    // "Track 3 - Super Extreme" becomes "Super Extreme"
+
+    if (trackName.includes(" - ")) {
+        return trackName.split(" - ").slice(1).join(" - ").trim();
+    }
+
+    return trackName.trim();
+}
+
+
+// ========================================
+// 4. SUBMIT BOOKING TO MEMBER 3 BACKEND
+// ========================================
+
+document.getElementById("confirmationForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const submitButton = document.getElementById("submitButton");
+
+    const customerName =
+        document.getElementById("customerName").value.trim();
+
+    const customerPhone =
+        document.getElementById("customerPhone").value.trim();
+
+    const safetyAgree =
+        document.getElementById("safetyAgree").checked;
+
+    const paymentMethod =
+        document.querySelector('input[name="paymentMethod"]:checked')?.value;
+
+    if (!safetyAgree) {
+        alert("Please agree to the safety precautions.");
+        return;
+    }
+
+    if (!paymentMethod) {
+        alert("Please select a payment method.");
+        return;
+    }
+
+    // Convert Member 2 track name into Member 3 package name
+    const packageName = getPackageName(booking.trackName);
+
+    // Prepare booking data for Member 3
+    const requestData = {
+
+        action: "saveBooking",
+
+        booking: {
+
+            customerName: customerName,
+
+            whatsapp: customerPhone,
+
+            packageName: packageName,
+
+            bookingDate: booking.date,
+
+            startTime: booking.startTime,
+
+            atvQuantity: Number(booking.atvCount),
+
+            participants: Number(booking.paxCount),
+
+            paymentMethod: paymentMethod
+
+        }
+
+    };
+
+    try {
+
+        // Prevent multiple submissions
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting Booking...";
+
+        // Send booking information to Google Apps Script
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+
+            body: JSON.stringify(requestData)
+
+        });
+
+        const apiResult = await response.json();
+
+        // Member 3 returns the saved booking inside data
+        const savedBooking = apiResult.data || apiResult;
+
+        if (!apiResult.success || !savedBooking.success) {
+
+            throw new Error(
+                savedBooking.message ||
+                apiResult.message ||
+                "Booking could not be saved."
+            );
+
+        }
+
+        // ========================================
+        // 5. SAVE SUCCESSFUL BOOKING INFORMATION
+        // ========================================
+
+        const customerBooking = {
+
+            ...booking,
+
+            bookingID: savedBooking.bookingID,
+
+            customerName: customerName,
+
+            customerPhone: customerPhone,
+
+            endTime: savedBooking.endTime,
+
+            totalPrice: savedBooking.totalPrice,
+
+            paymentMethod: paymentMethod,
+
+            status: savedBooking.status
+
+        };
+
+        sessionStorage.setItem(
+            "customerBooking",
+            JSON.stringify(customerBooking)
+        );
+
+
+        // ========================================
+        // 6. DISPLAY BOOKING SUMMARY
+        // ========================================
+
+        document.getElementById("summaryID").textContent =
+            customerBooking.bookingID;
+
+        document.getElementById("summaryName").textContent =
+            customerBooking.customerName;
+
+        document.getElementById("summaryPhone").textContent =
+            customerBooking.customerPhone;
+
+        document.getElementById("summaryTrack").textContent =
+            packageName;
+
+        document.getElementById("summaryDate").textContent =
+            customerBooking.date;
+
+        document.getElementById("summaryStart").textContent =
+            customerBooking.startTime;
+
+        document.getElementById("summaryEnd").textContent =
+            customerBooking.endTime;
+
+        document.getElementById("summaryATV").textContent =
+            customerBooking.atvCount + " units";
+
+        document.getElementById("summaryPax").textContent =
+            customerBooking.paxCount + " people";
+
+        document.getElementById("summaryPayment").textContent =
+            paymentMethod;
+
+        document.getElementById("summaryPrice").textContent =
+            customerBooking.totalPrice;
+
+
+        // ========================================
+        // 7. SHOW BOOKING SUMMARY
+        // ========================================
+
+        document.getElementById("confirmationForm").style.display =
+            "none";
+
+        document.getElementById("bookingSummary").style.display =
+            "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+    catch (error) {
+
+        console.error("Booking submission error:", error);
+
+        alert(
+            "Unable to submit your booking.\n\n" +
+            error.message +
+            "\n\nPlease try again or contact our team."
+        );
+
+    }
+
+    finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Booking";
+
+    }
+
+});
+
+
+// ========================================
+// 8. WHATSAPP BOOKING MESSAGE
+// ========================================
+
+document.getElementById("whatsappButton")
+.addEventListener("click", function() {
+
+    const data = JSON.parse(
+        sessionStorage.getItem("customerBooking") || "null"
+    );
+
+    if (!data) {
+
+        alert("Booking information not found.");
+
+        return;
+
+    }
+
+    const message = `
+Hello! I would like to confirm my ATV booking.
+
+Booking ID: ${data.bookingID}
+
+Customer Name: ${data.customerName}
+WhatsApp: ${data.customerPhone}
+
+Track: ${data.trackName}
+Date: ${data.date}
+
+Start Time: ${data.startTime}
+End Time: ${data.endTime}
+
+ATV Quantity: ${data.atvCount}
+Participants: ${data.paxCount}
+
+Total Price: RM ${data.totalPrice}
+
+Payment Method: ${data.paymentMethod}
+
+Thank you!
+`;
+
+    const whatsappURL =
+        "https://wa.me/" +
+        BUSINESS_WHATSAPP +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>
+
