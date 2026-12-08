@@ -148,50 +148,7 @@ function validateBookingHeaders() {
   return true;
 }
 
-// SECTION 7: TEST DATABASE CONNECTION
-
-function testDatabaseSetup() {
-
-  const spreadsheet = getSpreadsheet();
-
-  Logger.log(
-    "Connected Spreadsheet: " + spreadsheet.getName()
-  );
-
-  Logger.log(
-    "Bookings Sheet: " +
-    getSheet(CONFIG.BOOKING_SHEET).getName()
-  );
-
-  Logger.log(
-    "Settings Sheet: " +
-    getSheet(CONFIG.SETTINGS_SHEET).getName()
-  );
-
-  validateBookingHeaders();
-
-  Logger.log("Booking headers: PASSED");
-
-  Logger.log(
-    "Total ATV: " +
-    getSetting(CONFIG.TOTAL_ATV_KEY)
-  );
-
-  Logger.log(
-    "Opening Time: " +
-    getSettingTime(CONFIG.OPENING_TIME_KEY)
-  );
-
-  Logger.log(
-    "Closing Time: " +
-    getSettingTime(CONFIG.CLOSING_TIME_KEY)
-  );
-
-  Logger.log("DATABASE SETUP SUCCESSFUL!");
-}
-
-// SECTION 8: PACKAGE CONFIGURATION
-
+// SECTION 7: PACKAGE CONFIGURATION
 
 function getPackageDetails(packageName) {
 
@@ -216,17 +173,15 @@ function getPackageDetails(packageName) {
     }
 
   };
-
   const selectedPackage = packages[packageName];
 
   if (!selectedPackage) {
     throw new Error("Invalid package selected.");
   }
-
   return selectedPackage;
 }
 
-// SECTION 9: GENERATE UNIQUE BOOKING ID
+// SECTION 8: GENERATE UNIQUE BOOKING ID
 
 function generateBookingID() {
 
@@ -244,42 +199,7 @@ function generateBookingID() {
   return "ATV-" + date + "-" + uniqueCode;
 }
 
-// SECTION 10: TEST PACKAGE & BOOKING ID
-
-function testPackageAndBookingID() {
-
-  // Test package information
-  Logger.log("===== PACKAGE TEST =====");
-
-  const medium = getPackageDetails("Medium");
-  Logger.log("Medium: " + JSON.stringify(medium));
-
-  const extreme = getPackageDetails("Extreme");
-  Logger.log("Extreme: " + JSON.stringify(extreme));
-
-  const superExtreme = getPackageDetails("Super Extreme");
-  Logger.log("Super Extreme: " + JSON.stringify(superExtreme));
-
-  // Test Booking ID generation
-  Logger.log("===== BOOKING ID TEST =====");
-
-  const id1 = generateBookingID();
-  const id2 = generateBookingID();
-  const id3 = generateBookingID();
-
-  Logger.log("Booking ID 1: " + id1);
-  Logger.log("Booking ID 2: " + id2);
-  Logger.log("Booking ID 3: " + id3);
-
-  const uniqueIDs = new Set([id1, id2, id3]);
-
-  Logger.log(
-    "All IDs are unique: " +
-    (uniqueIDs.size === 3)
-  );
-}
-
-// SECTION 11: TIME CONVERSION
+// SECTION 9: TIME CONVERSION
 
 function timeToMinutes(time) {
 
@@ -311,14 +231,13 @@ function timeToMinutes(time) {
     }
 
   } else if (hours > 23) {
-
     throw new Error("Invalid time: " + value);
 
   }
   return hours * 60 + minutes;
 }
 
-// SECTION 12: NORMALIZE BOOKING DATE
+// SECTION 10: NORMALIZE BOOKING DATE
 
 function normalizeBookingDate(date) {
 
@@ -339,7 +258,7 @@ function normalizeBookingDate(date) {
   return value;
 }
 
-// SECTION 13: CHECK AVAILABLE ATV
+// SECTION 11: CHECK AVAILABLE ATV
 
 function getAvailableATV(date, startTime, endTime) {
 
@@ -472,41 +391,6 @@ function getAvailableATV(date, startTime, endTime) {
   return Math.max(0, totalATV - peakATV);
 }
 
-function testATVAvailability() {
-
-  const result = getAvailableATV(
-    "2026-12-10",
-    "09:00",
-    "09:30"
-  );
-
-  Logger.log("===== ATV AVAILABILITY TEST =====");
-  Logger.log("Total ATV: 24");
-  Logger.log("Available ATV: " + result);
-  Logger.log("Availability test completed.");
-}
-
-function testOverlappingAvailability() {
-
-  const result = getAvailableATV(
-    "2026-12-10",
-    "09:15",
-    "09:45"
-  );
-
-  Logger.log("===== OVERLAPPING TEST =====");
-  Logger.log("Existing booking: 09:00 - 09:30");
-  Logger.log("Requested slot: 09:15 - 09:45");
-  Logger.log("Expected available ATV: 22");
-  Logger.log("Actual available ATV: " + result);
-
-  if (result === 22) {
-    Logger.log("OVERLAPPING TEST: PASSED");
-  } else {
-    Logger.log("OVERLAPPING TEST: FAILED");
-  }
-}
-
 function suggestAlternativeSlots(
   date,
   requestedStartTime,
@@ -578,26 +462,7 @@ function suggestAlternativeSlots(
   return suggestions.slice(0, 5);
 }
 
-function testAlternativeSlots() {
-
-  const result = suggestAlternativeSlots(
-    "2026-12-10",
-    "09:00",
-    "Medium",
-    3
-  );
-
-  Logger.log("===== ALTERNATIVE SLOT TEST =====");
-  Logger.log(JSON.stringify(result, null, 2));
-
-  if (result.length > 0) {
-    Logger.log("Alternative slots found: " + result.length);
-  } else {
-    Logger.log("No alternative slots found.");
-  }
-}
-
-// SECTION 14: SAVE CUSTOMER BOOKING
+// SECTION 12: SAVE CUSTOMER BOOKING
 
 function saveBooking(booking) {
 
@@ -806,81 +671,6 @@ function saveBooking(booking) {
   }
 }
 
-// SECTION 15: TEST SAVE BOOKING
-
-function testSaveBooking() {
-
-  const testBooking = {
-
-    customerName: "TEST CUSTOMER",
-    whatsapp: "0123456789",
-    packageName: "Medium",
-    bookingDate: "2026-12-10",
-    startTime: "09:00",
-    atvQuantity: 2,
-    participants: 2,
-    paymentMethod: "Cash"
-
-  };
-
-  const result = saveBooking(testBooking);
-
-  Logger.log(
-    JSON.stringify(result, null, 2)
-  );
-}
-
-function testMixedRiderPricing() {
-  const packageDetails = getPackageDetails("Extreme");
-
-  const atvQuantity = 2;
-  const participants = 3;
-
-  const doubleATVs = Math.min(atvQuantity, participants - atvQuantity);
-  const singleATVs = atvQuantity - doubleATVs;
-
-  const totalPrice =
-    (singleATVs * packageDetails.priceOneRider) +
-    (doubleATVs * packageDetails.priceTwoRiders);
-
-  Logger.log("Single-rider ATVs: " + singleATVs);
-  Logger.log("Double-rider ATVs: " + doubleATVs);
-  Logger.log("Total price: RM" + totalPrice);
-
-  if (totalPrice !== 210) {
-    throw new Error("Mixed-rider pricing test failed.");
-  }
-
-  Logger.log("MIXED-RIDER PRICING TEST: PASSED");
-}
-
-function testParticipantValidation() {
-  const atvQuantity = 2;
-
-  const validCases = [2, 3, 4];
-  const invalidCases = [1, 5];
-
-  validCases.forEach(participants => {
-    if (
-      participants < atvQuantity ||
-      participants > atvQuantity * 2
-    ) {
-      throw new Error("Valid participant test failed: " + participants);
-    }
-  });
-
-  invalidCases.forEach(participants => {
-    if (
-      participants >= atvQuantity &&
-      participants <= atvQuantity * 2
-    ) {
-      throw new Error("Invalid participant test failed: " + participants);
-    }
-  });
-
-  Logger.log("PARTICIPANT VALIDATION TEST: PASSED");
-}
-
 // checks whether the API is running
 function doGet() {
   return ContentService
@@ -890,7 +680,6 @@ function doGet() {
     }))
     .setMimeType(ContentService.MimeType.JSON);
 }
-
 
 function doPost(e) {
   try {
@@ -939,82 +728,4 @@ function doPost(e) {
       }))
       .setMimeType(ContentService.MimeType.JSON);
   }
-}
-
-function testBookingAPI() {
-
-  const webAppUrl = "https://script.google.com/macros/s/AKfycbyjTT7ngOJnybyEQGvy2mk07dqCq5882kBI8XaKpaOAMtsHzGO8JSUemi9ltW-EcuHe/exec";
-
-  const payload = {
-    action: "saveBooking",
-    booking: {
-      customerName: "API TEST CUSTOMER",
-      whatsapp: "0123456789",
-      packageName: "Extreme",
-      bookingDate: "2026-12-10",
-      startTime: "09:00",
-      atvQuantity: 2,
-      participants: 3,
-      paymentMethod: "Cash"
-    }
-  };
-
-  const response = UrlFetchApp.fetch(webAppUrl, {
-    method: "post",
-    contentType: "application/json",
-    payload: JSON.stringify(payload),
-    muteHttpExceptions: true
-  });
-
-  Logger.log("HTTP Response: " + response.getResponseCode());
-  Logger.log("API Response: " + response.getContentText());
-}
-
-
-function testAllPackagePrices() {
-  const tests = [
-    ["Medium", 60, 60],
-    ["Extreme", 90, 120],
-    ["Super Extreme", 120, 150]
-  ];
-
-  tests.forEach(([name, oneRider, twoRiders]) => {
-    const details = getPackageDetails(name);
-
-    if (
-      details.priceOneRider !== oneRider ||
-      details.priceTwoRiders !== twoRiders
-    ) {
-      throw new Error("Price test failed for " + name);
-    }
-
-    Logger.log(
-      name + ": 1 rider = RM" + details.priceOneRider +
-      ", 2 riders = RM" + details.priceTwoRiders
-    );
-  });
-
-  Logger.log("ALL PACKAGE PRICE TESTS PASSED!");
-}
-
-
-function testAvailabilityAPI() {
-  const payload = {
-    action: "checkAvailability",
-    date: "2026-12-10",
-    startTime: "09:00",
-    endTime: "09:30"
-  };
-
-  const response = UrlFetchApp.fetch(
-    "https://script.google.com/macros/s/AKfycbyjTT7ngOJnybyEQGvy2mk07dqCq5882kBI8XaKpaOAMtsHzGO8JSUemi9ltW-EcuHe/exec",
-    {
-      method: "post",
-      contentType: "application/json",
-      payload: JSON.stringify(payload),
-      muteHttpExceptions: true
-    }
-  );
-
-  Logger.log(response.getContentText());
 }
