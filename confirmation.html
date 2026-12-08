@@ -157,14 +157,16 @@
                 required
             >
 
-            <label for="customerPhone">WhatsApp Number</label>
-            <input
-                type="tel"
-                id="customerPhone"
-                placeholder="e.g. 0123456789"
-                pattern="[0-9+\-\s]{9,16}"
-                required
-            >
+           <label for="customerPhone">WhatsApp Number</label>
+           <input
+           type="tel"
+           id="customerPhone"
+           placeholder="e.g. 0123456789 or +60123456789"
+           inputmode="tel"
+           required
+           >
+           <small id="phoneError" style="color:red;"></small>
+            
 
         </div>
 
@@ -419,9 +421,33 @@ document.getElementById("confirmationForm")
 
     const customerName =
         document.getElementById("customerName").value.trim();
-
+    
     const customerPhone =
-        document.getElementById("customerPhone").value.trim();
+     document.getElementById("customerPhone").value.trim();
+
+
+    const phoneDigits = customerPhone.replace(/\D/g, "");
+
+
+    const localPhone = phoneDigits.startsWith("60")
+      ? "0" + phoneDigits.slice(2)
+      : phoneDigits;
+
+
+    const malaysiaPhonePattern = /^(?:01[02-9]\d{7,8}|011\d{8})$/;
+
+    const phoneError = document.getElementById("phoneError");
+
+if (!malaysiaPhonePattern.test(localPhone)) {
+    phoneError.textContent =
+        "Invalid Malaysian mobile number. Please enter a valid number, e.g. 0123456789.";
+    return;
+}
+
+phoneError.textContent = "";
+
+
+    const formattedPhone = "60" + localPhone.slice(1);
 
     const safetyAgree =
         document.getElementById("safetyAgree").checked;
@@ -451,7 +477,7 @@ document.getElementById("confirmationForm")
 
             customerName: customerName,
 
-            whatsapp: customerPhone,
+            whatsapp:formattedPhone,
 
             packageName: packageName,
 
@@ -515,7 +541,7 @@ document.getElementById("confirmationForm")
 
             customerName: customerName,
 
-            customerPhone: customerPhone,
+            customerPhone: formattedPhone,
 
             endTime: savedBooking.endTime,
 
